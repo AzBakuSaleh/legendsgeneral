@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="az" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Legends General — metal stellajlar, dolablar və sənaye avadanlığı. V3 vizual prototip.">
+  <title>Legends General | Metal istehsalı</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="content.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i="skip"></a>
+  <header class="site-head">
+    <div class="topline wrap">
+      <a class="brand" href="#" aria-label="Legends General"><img src="assets/legends-wordmark.png" alt="Legends General · Professional Metal Works" width="168" height="60"></a>
+      <form id="search" class="search" role="search">
+        <label class="sr" for="q" data-i="search"></label><input id="q" name="q" type="search" data-ph="searchExample" autocomplete="off">
+        <button type="submit" class="icon-btn" data-icon="search" data-label="search"></button>
+      </form>
+      <div class="tools">
+        <a class="tel mono" href="tel:+994502991022">+994 50 299 10 22</a>
+        <select class="lang" data-lang data-label="language"><option>AZ</option><option>RU</option><option>EN</option></select>
+        <button class="icon-btn theme" data-theme-toggle data-icon="moon" data-label="theme"></button>
+        <button class="icon-btn desktop-only" data-action="favorite" data-icon="heart" data-label="favorites"></button>
+        <button class="icon-btn desktop-only" data-action="compare" data-icon="compare" data-label="compare"></button>
+        <button class="btn btn-primary header-list desktop-only" data-action="request"><span data-icon="list"></span> <span data-i="list"></span> <span class="request-count">0</span></button>
+        <button class="icon-btn mobile-only" id="mobile-search" data-icon="search" data-label="search" aria-controls="search" aria-expanded="false"></button>
+        <button class="icon-btn mobile-only" data-action="menu" data-icon="menu" data-label="menu"></button>
+      </div>
+    </div>
+    <nav class="navline" data-label="nav"><div class="wrap nav-inner">
+      <button class="nav-catalog" data-catalog="all"><span data-icon="grid"></span><span data-i="catalog"></span></button>
+      <details class="nav-menu"><summary><span data-i="storage"></span><span data-icon="down"></span></summary><div id="storage-links" class="nav-pop"></div></details>
+      <details class="nav-menu"><summary><span data-i="industry"></span><span data-icon="down"></span></summary><div id="industry-links" class="nav-pop"></div></details>
+      <a href="#cooperation" data-i="partners"></a><a href="#contact" data-i="contact"></a>
+      <a class="nav-quote" href="#corporate"><span data-i="forCompanies"></span><span data-icon="arrow"></span></a>
+    </div></nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" data-label="featured" aria-roledescription="carousel">
+      <div class="wrap hero-wrap"><div id="hero-slide"></div>
+        <div class="slider-controls">
+          <button id="prev" class="slide-button" data-icon="left" data-label="prev"></button>
+          <div id="slide-tabs" class="slide-tabs"></div>
+          <span id="slide-number" class="mono slide-number"></span>
+          <button id="next" class="slide-button" data-icon="right" data-label="next"></button>
+          <button id="pause" class="slide-button playback" data-icon="pause" data-label="pause"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits" data-label="benefits"><div class="wrap benefits-grid" id="benefits"></div></section>
+
+    <section class="wrap section" id="products">
+      <header class="section-head"><h2 data-i="groups"></h2><button class="text-button" data-catalog="all"><span data-i="allProducts"></span><span data-icon="arrow"></span></button></header>
+      <div class="category-grid" id="categories"></div>
+    </section>
+
+    <section class="wrap section finder" data-label="finders">
+      <form id="fit" class="finder-panel">
+        <div><h2 data-i="fitTitle"></h2><p data-i="fitText"></p></div>
+        <div class="finder-fields dimensions">
+          <label><span data-i="height"></span><input name="h" type="number" min="1" placeholder="2000"></label>
+          <label><span data-i="width"></span><input name="w" type="number" min="1" placeholder="1200"></label>
+          <label><span data-i="depth"></span><input name="d" type="number" min="1" placeholder="500"></label>
+        </div>
+        <button class="btn btn-primary" data-i="fitAction"></button>
+      </form>
+      <form id="load" class="finder-panel">
+        <div><h2 data-i="loadTitle"></h2><p data-i="loadText"></p></div>
+        <div class="finder-fields load-field"><label for="weight" data-i="loadLabel"></label><select id="weight" name="weight"><option value="120">120</option><option value="200">200</option><option value="500">500</option><option value="1500">1500</option></select></div>
+        <button class="btn btn-primary" data-i="findModels"></button>
+      </form>
+    </section>
+
+    <section class="wrap section" id="comparison">
+      <header class="section-head"><div><h2 data-i="compareTitle"></h2><p data-i="compareText"></p></div><button class="text-button" data-action="compare"><span data-i="myCompare"></span><span data-icon="arrow"></span></button></header>
+      <div class="compare-frame" id="compare-table"></div>
+    </section>
+
+    <section class="wrap section" id="popular">
+      <header class="section-head"><h2 data-i="popular"></h2><button class="text-button" data-catalog="refler"><span data-i="allRacks"></span><span data-icon="arrow"></span></button></header>
+      <div class="product-grid" id="popular-cards"></div>
+    </section>
+
+    <section class="wrap section" id="corporate">
+      <div class="corporate">
+        <div><span class="corp-mark" data-icon="factory"></span><h2 data-i="corporateTitle"></h2><p data-i="corporateText"></p></div>
+        <form id="corporate-form">
+          <label><span data-i="company"></span><input name="company" autocomplete="organization" required></label>
+          <label><span data-i="phone"></span><input name="phone" type="tel" autocomplete="tel" required></label>
+          <label class="need"><span data-i="need"></span><textarea name="need" rows="2" required></textarea></label>
+          <button class="btn btn-accent need"><span data-i="requestQuote"></span><span data-icon="arrow"></span></button>
+        </form>
+      </div>
+    </section>
+
+    <section class="wrap section" id="cooperation">
+      <header class="section-head"><h2 data-i="partners"></h2></header>
+      <div class="partner-grid" id="partners"></div>
+    </section>
+
+    <section class="wrap section guide-section">
+      <header class="section-head"><h2 data-i="guideTitle"></h2></header>
+      <div class="guide-grid" id="guide"></div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap footer-grid">
+      <div><img class="footer-brand" src="assets/legends-wordmark.png" alt="Legends General" width="160" height="58"><p data-i="footerText"></p><a class="footer-wa" href="https://wa.me/994502991022"><span data-icon="chat"></span> WhatsApp</a></div>
+      <div><h2 data-i="phone"></h2><a href="tel:+994502991022">+994 50 299 10 22</a><a href="tel:+994552408165">+994 55 240 81 65</a><a href="tel:+994502191095">+994 50 219 10 95</a></div>
+      <div><h2 data-i="address"></h2><a href="https://www.google.com/maps/search/?api=1&query=8%20Noyabr%20pr.%2C%20Mikay%C4%B1l%20M%C3%BC%C5%9Ffiq%20k%C3%BC%C3%A7.%206%2C%20Bak%C4%B1" target="_blank" rel="noopener" data-i="location"></a><a href="https://www.instagram.com/legendsgeneral.mmc/" target="_blank" rel="noopener">@legendsgeneral.mmc</a></div>
+      <div><h2 data-i="information"></h2><a href="https://legends-general-actual-preview.onrender.com/haqqimizda/" data-i="about"></a><a href="https://legends-general-actual-preview.onrender.com/gorulen-isler/" data-i="projects"></a><button data-catalog="all" data-i="catalog"></button><a href="#corporate" data-i="forCompanies"></a></div>
+    </div>
+    <div class="wrap footer-bottom"><span>© 2026 Legends General</span><a href="#" data-i="home"></a></div>
+  </footer>
+  <a class="floating-wa" href="https://wa.me/994502991022" aria-label="WhatsApp" data-icon="chat"></a>
+  <nav class="bottom-nav" data-label="nav">
+    <a href="#"><span data-icon="home"></span><span data-i="home"></span></a>
+    <button data-catalog="all"><span data-icon="grid"></span><span data-i="catalog"></span></button>
+    <button data-action="request"><span data-icon="list"></span><span><span data-i="list"></span> · <span class="request-count">0</span></span></button>
+    <a href="https://wa.me/994502991022"><span data-icon="chat"></span>WhatsApp</a>
+  </nav>
+  <dialog id="panel" aria-labelledby="panel-title"><div class="dialog-inner">
+    <header class="dialog-head"><h2 id="panel-title"></h2><button id="close" class="icon-btn" data-icon="close" data-label="close"></button></header>
+    <div id="panel-body"></div>
+  </div></dialog>
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
